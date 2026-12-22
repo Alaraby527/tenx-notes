@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>03 理解上下文 · How-Agentic 学习笔记</title>
+<style>
+:root{
+  --bg:#f5f3ee; --paper:#fffdf9; --ink:#1f2328; --muted:#6b7280; --line:#e7e2d8;
+  --accent:#0f766e; --accent-2:#115e59; --accent-soft:#e6f4f1;
+  --code-bg:#f1f3f5; --wl:#6d28d9; --wl-bg:#f3eefe;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#101316;--paper:#171b1f;--ink:#e8eaed;--muted:#9aa3ad;--line:#2a3037;--accent:#2dd4bf;--accent-2:#5eead4;--accent-soft:#12302c;--code-bg:#0f1215;--wl:#c4b5fd;--wl-bg:#241d3a;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased}
+.page{max-width:940px;margin:0 auto;padding:28px 20px 60px}
+.hero{background:linear-gradient(135deg,#0f766e,#134e4a);color:#f0fdfa;border-radius:18px;padding:30px 34px 26px;box-shadow:0 10px 30px rgba(15,118,110,.18);margin-bottom:22px}
+.hero .kicker{font-size:12.5px;letter-spacing:.16em;opacity:.82}
+.hero h1{margin:8px 0 14px;font-size:34px;line-height:1.25;letter-spacing:.01em}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:12.5px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);line-height:1.6}
+h2{font-size:23px;margin:38px 0 14px;padding-left:12px;border-left:5px solid var(--accent);line-height:1.35}
+h3{font-size:18px;margin:26px 0 8px;color:var(--accent-2);line-height:1.45}
+p{margin:10px 0}
+strong{font-weight:650}
+a{color:var(--accent)}
+hr{border:0;border-top:1px dashed var(--line);margin:26px 0}
+ul,ol{padding-left:1.4em;margin:8px 0}
+li{margin:4px 0}
+blockquote{margin:14px 0;padding:10px 16px;border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0;color:var(--ink)}
+blockquote p{margin:4px 0}
+code{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.9em;background:var(--code-bg);padding:1px 5px;border-radius:5px;border:1px solid var(--line)}
+pre{background:#0f172a;color:#e2e8f0;padding:16px 18px;border-radius:12px;overflow-x:auto;line-height:1.55;font-size:13.5px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}
+pre code{background:transparent;border:0;padding:0;color:inherit;font-size:inherit}
+.table-wrap{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.65;background:var(--paper)}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--accent-soft);color:var(--accent-2);font-weight:650;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even) td{background:rgba(127,127,127,.04)}
+.wl{display:inline-block;color:var(--wl);background:var(--wl-bg);border-radius:6px;padding:0 6px;font-size:.92em;line-height:1.6}
+.toc{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 20px 12px;margin:18px 0 6px;font-size:14.5px}
+.toc::before{content:"目录";display:block;font-weight:700;color:var(--accent-2);margin-bottom:4px;letter-spacing:.08em}
+.toc ul{list-style:none;padding-left:0;margin:4px 0}
+.toc ul ul{padding-left:1.2em;font-size:.94em}
+.toc li{margin:3px 0}
+.toc a{color:var(--ink);text-decoration:none;border-bottom:1px dotted transparent}
+.toc a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.foot{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-align:center}
+@media (max-width:640px){.hero{padding:22px 20px}.hero h1{font-size:26px}.page{padding:14px 12px 40px}body{font-size:15.5px}}
+@media print{body{background:#fff}.page{max-width:none;padding:0}.hero{box-shadow:none;border-radius:0}pre{white-space:pre-wrap}}
+</style>
+</head>
+<body>
+<main class="page">
+<header class="hero">
+<div class="kicker">How-Agentic · 上篇 · 学习笔记</div>
+<h1>03 理解上下文</h1>
+<div class="chips"><span class="chip">第 3 章</span><span class="chip">AI 产品经理（白盒概念，不跑代码）</span><span class="chip">状态：草稿</span><span class="chip">更新 2026-12-23</span></div>
+</header>
+<p>原文：<span class="wl">03 理解上下文</span></p>
+<div class="toc">
+<ul>
+<li><a href="#_1">一句话结论</a></li>
+<li><a href="#_2">核心机制（人话版）</a></li>
+<li><a href="#_3">我的答案 → 修正</a></li>
+<li><a href="#_4">没想通的问题</a></li>
+<li><a href="#_5">可迁移到工作里的点</a></li>
+<li><a href="#_6">原文</a></li>
+<li><a href="#_7">自测记录（三关）</a></li>
+</ul>
+</div>
+<h2 id="_1">一句话结论</h2>
+<p><strong>存在系统里的 ≠ 模型这一轮看得到的。</strong> 模型每轮只读程序现拼的一份输入：带齐最新的约束和依据；放不下先压；压丢的能回读。压得好不好，看下一步任务能不能准确继续，不是看少了多少字。</p>
+<h2 id="_2">核心机制（人话版）</h2>
+<pre><code>系统里存着：完整历史 + 任务状态 + 归档原文
+                    │ 每次调模型前，现拼一份
+                    ▼
+  ① 挑：指令（分来源）/ 当前状态（带出处）/ 工具结果（成对）/ 已加载的指导
+  ② 算：输入 + 预留给输出的  ≤  模型窗口
+  ③ 压：太长 → 截短 / 摘要 / 丢旧轮次；必选的（最新约束、关键依据）放不下就报错停
+  ④ 存：完整原文进归档，输入里只放「短预览 + 归档 key」
+                    │
+                    ▼
+            模型只看这份拼好的输入
+                    │ 要细节 → read_archive(key) 取回原文 → 写回历史 → 下一轮重新拼
+                    ▼
+            回答 / 调工具 → 追加进历史 → 下一轮
+</code></pre>
+<ul>
+<li><strong>归档</strong>存的是「当时那份原文」，<strong>重新调工具</strong>查的是「最新数据」——两回事，核查时别混。</li>
+<li><strong>缓存</strong>（灰盒，只记结论）：KV 缓存省单次生成内的重复计算；前缀缓存复用跨请求相同的开头。稳定的放前面、变化的放后面。命中多 ≠ 答得对，也不一定更快。</li>
+<li>评价两把尺：先看<strong>任务有没有做对、关键约束有没有保留</strong>；再看 token、调用数、回读次数、延迟。</li>
+</ul>
+<h2 id="_3">我的答案 → 修正</h2>
+<p><strong>题：行程已按 8 公里排好，其实用户早就改成了 5 公里（模型输入里有）。先查哪？</strong></p>
+<ul>
+<li>我的答案：A（输入里还是旧要求）→ 查上下文、日志、有没有调工具；B（输入里有新要求）→ 查工具调用日志。</li>
+<li>修正：</li>
+<li><strong>A 对了一半</strong>：该查实际发给模型的请求里有没有「5 公里」——没有就回头查状态更新和组装。「有没有调工具」不说明 A 的问题。</li>
+<li><strong>B 查错了地方</strong>：输入里已有 5 公里，就要看模型交出的<strong>产物</strong>——最终行程文件里的路线和累计距离。工具调用日志只说明调了什么、返回了什么。</li>
+<li>记一句：<strong>回答里写着「已按 5 公里调整」不算数，要核产物。</strong></li>
+</ul>
+<h2 id="_4">没想通的问题</h2>
+<ul>
+<li>摘要压摘要会层层丢信息——怎么验收摘要没把「不」「只」「例外」丢掉？</li>
+<li>归档存多久、谁清理？用户数据长期落盘，产品上要不要给「查看 / 删除归档」的入口？</li>
+<li>关键约束放系统提示、用户消息还是每轮重复强调最稳？重复的 token 成本怎么权衡？</li>
+</ul>
+<h2 id="_5">可迁移到工作里的点</h2>
+<ul>
+<li>评审先要一份<strong>实际发给模型的请求</strong>，看最新约束在不在里面——不看设计文档，也不看回答里怎么写。</li>
+<li>排查失败分两层：输入里有没有依据（查组装）→ 有依据还做错（查产物和推理）。两层查法不同。</li>
+<li>预算要有兜底：必选内容放不下就明确报错停，不能悄悄删。</li>
+</ul>
+<h2 id="_6">原文</h2>
+<ul>
+<li><span class="wl">03 理解上下文</span></li>
+<li>一页《上下文清单》（待填）：指令来源 / 当前状态 / 必选内容 / 预算 / 压缩与归档 / 验收两把尺。</li>
+</ul>
+<h2 id="_7">自测记录（三关）</h2>
+<ul>
+<li>☐ 第一关：合书说出六句</li>
+<li>☑ 第二关：A/B 排查题（已判卷，见上）</li>
+<li>☐ 第三关：《上下文清单》换成自己工作里的真实 Agent 写一遍</li>
+<li>☐ 提交活动页</li>
+</ul>
+<footer class="foot">AI 教练按「AI 产品经理深度」整理 · 草稿，供核对与背诵自测 · 生成于 2026-12-23</footer>
+</main>
+</body>
+</html>
