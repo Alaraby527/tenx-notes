@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02 工具与执行 · How-Agentic 学习笔记</title>
+<style>
+:root{
+  --bg:#f5f3ee; --paper:#fffdf9; --ink:#1f2328; --muted:#6b7280; --line:#e7e2d8;
+  --accent:#0f766e; --accent-2:#115e59; --accent-soft:#e6f4f1;
+  --code-bg:#f1f3f5; --wl:#6d28d9; --wl-bg:#f3eefe;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#101316;--paper:#171b1f;--ink:#e8eaed;--muted:#9aa3ad;--line:#2a3037;--accent:#2dd4bf;--accent-2:#5eead4;--accent-soft:#12302c;--code-bg:#0f1215;--wl:#c4b5fd;--wl-bg:#241d3a;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased}
+.page{max-width:940px;margin:0 auto;padding:28px 20px 60px}
+.hero{background:linear-gradient(135deg,#0f766e,#134e4a);color:#f0fdfa;border-radius:18px;padding:30px 34px 26px;box-shadow:0 10px 30px rgba(15,118,110,.18);margin-bottom:22px}
+.hero .kicker{font-size:12.5px;letter-spacing:.16em;opacity:.82}
+.hero h1{margin:8px 0 14px;font-size:34px;line-height:1.25;letter-spacing:.01em}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:12.5px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);line-height:1.6}
+h2{font-size:23px;margin:38px 0 14px;padding-left:12px;border-left:5px solid var(--accent);line-height:1.35}
+h3{font-size:18px;margin:26px 0 8px;color:var(--accent-2);line-height:1.45}
+p{margin:10px 0}
+strong{font-weight:650}
+a{color:var(--accent)}
+hr{border:0;border-top:1px dashed var(--line);margin:26px 0}
+ul,ol{padding-left:1.4em;margin:8px 0}
+li{margin:4px 0}
+blockquote{margin:14px 0;padding:10px 16px;border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0;color:var(--ink)}
+blockquote p{margin:4px 0}
+code{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.9em;background:var(--code-bg);padding:1px 5px;border-radius:5px;border:1px solid var(--line)}
+pre{background:#0f172a;color:#e2e8f0;padding:16px 18px;border-radius:12px;overflow-x:auto;line-height:1.55;font-size:13.5px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}
+pre code{background:transparent;border:0;padding:0;color:inherit;font-size:inherit}
+.table-wrap{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.65;background:var(--paper)}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--accent-soft);color:var(--accent-2);font-weight:650;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even) td{background:rgba(127,127,127,.04)}
+.wl{display:inline-block;color:var(--wl);background:var(--wl-bg);border-radius:6px;padding:0 6px;font-size:.92em;line-height:1.6}
+.toc{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 20px 12px;margin:18px 0 6px;font-size:14.5px}
+.toc::before{content:"目录";display:block;font-weight:700;color:var(--accent-2);margin-bottom:4px;letter-spacing:.08em}
+.toc ul{list-style:none;padding-left:0;margin:4px 0}
+.toc ul ul{padding-left:1.2em;font-size:.94em}
+.toc li{margin:3px 0}
+.toc a{color:var(--ink);text-decoration:none;border-bottom:1px dotted transparent}
+.toc a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.foot{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-align:center}
+@media (max-width:640px){.hero{padding:22px 20px}.hero h1{font-size:26px}.page{padding:14px 12px 40px}body{font-size:15.5px}}
+@media print{body{background:#fff}.page{max-width:none;padding:0}.hero{box-shadow:none;border-radius:0}pre{white-space:pre-wrap}}
+</style>
+</head>
+<body>
+<main class="page">
+<header class="hero">
+<div class="kicker">How-Agentic · 上篇 · 学习笔记</div>
+<h1>02 工具与执行</h1>
+<div class="chips"><span class="chip">第 2 章</span><span class="chip">Task02</span><span class="chip">截止 2026-12-19 20:00</span><span class="chip">AI 产品经理（白盒概念，不跑代码）</span><span class="chip">状态：草稿</span><span class="chip">更新 2026-12-23</span></div>
+</header>
+<p>原文：<span class="wl">02 工具与执行</span></p>
+<div class="toc">
+<ul>
+<li><a href="#_1">一句话结论</a></li>
+<li><a href="#_2">核心机制（人话版）</a></li>
+<li><a href="#_3">我的答案 → 修正</a></li>
+<li><a href="#_4">没想通的问题</a></li>
+<li><a href="#_5">可迁移到工作里的点</a></li>
+<li><a href="#_6">原文</a></li>
+<li><a href="#_7">自测记录（三关）</a></li>
+</ul>
+</div>
+<h2 id="_1">一句话结论</h2>
+<p><strong>模型只负责"提议"，Harness 负责"放行、执行、如实反馈"。</strong> 给 Agent 加能力不是改循环，而是把三件事做可靠：工具说明、校验、结果反馈。MCP 统一连接、Skill 统一方法，但都不替你做业务校验，也不授予权限。</p>
+<h2 id="_2">核心机制（人话版）</h2>
+<pre><code>① 登记    工具名 + 用途 + 参数规则 + 执行函数 → 登记表
+                 │ 调模型前，从登记表生成工具说明随请求发过去
+                 ▼
+② 提议    模型输出：调哪个工具、传什么参数（或直接回答）
+                 ▼
+③ 校验    参数格式（必填/类型/取值）→ 版本依据（读到的还是不是最新）→ 执行条件（路径、权限）
+                 ▼
+④ 执行    真正调用函数：读文件 / 写文件 / 调外部服务
+                 ▼
+⑤ 反馈    结果或错误写成 tool 消息，沿用原调用 id 写回 messages
+                 ▼
+⑥ 下一轮  模型看到新结果：再调 / 换工具 / 组织回答；按程序设定的条件结束
+</code></pre>
+<ul>
+<li><strong>锚点</strong>：模型说"接下来保存"只是<strong>计划</strong>；发出 <code>save_plan</code> 请求才是<strong>行动</strong>；文件真正写入并返回结果才是<strong>执行依据</strong>。</li>
+<li><strong>超时 ≠ 失败</strong>：只是结果未知——可能没到，也可能已执行只是响应丢了。先查真实状态，再决定要不要重试。</li>
+<li><strong>幂等</strong>：重复执行与执行一次效果相同。"设为 5"幂等，"增加 5"不幂等；<code>tool_call_id</code> 只配单次请求，不能当幂等键。</li>
+<li><strong>MCP vs Skill</strong>：MCP 管外部能力怎么连（Tools / Resources / Prompts 三类）；Skill 是 <code>SKILL.md</code> 任务指导，按需加载。<strong>加载 ≠ 采用</strong>，硬约束要落在代码里。</li>
+<li><strong>拆还是合</strong>：看步骤之间要不要模型介入判断。规则明确的交给程序（求和），要结合语境的留给模型。</li>
+</ul>
+<h2 id="_3">我的答案 → 修正</h2>
+<p><strong>题：支付接口超时，日志只有一句 timeout，工程师说"重试一次"。你怎么判断？</strong></p>
+<ul>
+<li>我的答案：「要去看是哪里的问题，比如说是 MCP，还是 Function Calling 还是什么东西。」</li>
+<li>修正：</li>
+<li><strong>对了一半</strong>：确实要查链路，但第一步不是先分清是哪段技术出的问题，而是先认定 <strong>超时 = 结果未知</strong>。书里"计数加 5"：请求没到 → 计数还是 0；执行完但响应丢了 → 计数已是 5。调用方看到的都是超时。</li>
+<li><strong>该做的</strong>：先查订单 / 交易的真实状态；只有服务端支持幂等（带同一个幂等键重试会返回同一结果）时才可安全重试；否则可能重复扣款，应人工核对或走对账。</li>
+<li>记一句：<strong>不能把超时当失败直接重试。</strong></li>
+</ul>
+<h2 id="_4">没想通的问题</h2>
+<ul>
+<li>幂等键的作用范围、保存多久、同一个键但参数变了怎么处理，原文说"由服务端明确约定"——选型时该向供应商要哪几条书面保证？对方没有幂等和查询接口时，产品上能接受什么降级？</li>
+<li>按需发现工具：初始定义短了，但多了发现步骤——工具多到多少个才值得上？净收益怎么算？</li>
+<li>内容层校验（比如"漏了返程时间"）程序查不出来——验收只能靠回读 + 人工 / 模型复核？怎么防"模型自己检查自己"走过场？</li>
+</ul>
+<h2 id="_5">可迁移到工作里的点</h2>
+<ul>
+<li>评审一个 Agent 方案先要三样：<strong>工具说明</strong>写清何时用 / 传什么 / 返回什么；<strong>校验落在哪层</strong>（只写在提示文字里等于没有）；<strong>副作用清单</strong>（扣款、退款、发券、写库）各自有没有幂等键或人工确认。</li>
+<li>失败反馈必须是"原因 + 下一步怎么办"；超时先查状态，不盲重试。</li>
+<li>验收看行为不看声明：Skill 有没有被采用看实际工具请求和产物，回答里说"已回读"不算数。</li>
+</ul>
+<h2 id="_6">原文</h2>
+<ul>
+<li><span class="wl">02 工具与执行</span></li>
+<li>一页《工具需求卡》（待填）：工具名与用途 / 输入 / 成功输出 / 失败输出 / 三层校验 / 只读还是副作用 / 能重试吗 / 超时怎么办 / 要不要 Skill / 怎么验收。</li>
+</ul>
+<h2 id="_7">自测记录（三关）</h2>
+<ul>
+<li>☐ 第一关：合书说出六句</li>
+<li>☑ 第二关：支付超时题（已判卷，见上）</li>
+<li>☐ 第三关：《工具需求卡》换成自己工作里的真实工具写一遍</li>
+<li>☐ 提交活动页</li>
+</ul>
+<footer class="foot">AI 教练按「AI 产品经理深度」整理 · 草稿，供核对与背诵自测 · 生成于 2026-12-23</footer>
+</main>
+</body>
+</html>
